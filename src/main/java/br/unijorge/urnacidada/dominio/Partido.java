@@ -9,18 +9,9 @@ public class Partido {
     private final String nome;
 
     public Partido(String numero, String sigla, String nome) {
-        if (numero == null || !numero.matches("\\d{2}")) {
-            throw new IllegalArgumentException("O número do partido deve conter exatamente 2 dígitos.");
-        }
-        if (sigla == null || sigla.isBlank()) {
-            throw new IllegalArgumentException("A sigla do partido não pode ser vazia.");
-        }
-        if (nome == null || nome.isBlank()) {
-            throw new IllegalArgumentException("O nome do partido não pode ser vazio.");
-        }
-        this.numero = numero;
-        this.sigla = sigla.trim().toUpperCase();
-        this.nome = nome.trim();
+        this.numero = ValidadorDominio.exigirPadrao(numero, "\\d{2}", "O número do partido deve conter exatamente 2 dígitos.");
+        this.sigla = ValidadorDominio.exigirTexto(sigla, "A sigla do partido não pode ser vazia.").toUpperCase();
+        this.nome = ValidadorDominio.exigirTexto(nome, "O nome do partido não pode ser vazio.");
     }
 
     public String getNumero() {

@@ -18,34 +18,21 @@ public class Voto {
                  Instant momento,
                  String numeroCandidato,
                  String numeroPartido) {
-        if (tipo == null) {
-            throw new IllegalArgumentException("O tipo de voto é obrigatório.");
-        }
-        if (cargoId == null || cargoId.isBlank()) {
-            throw new IllegalArgumentException("O cargoId é obrigatório.");
-        }
-        if (sessaoId == null || sessaoId.isBlank()) {
-            throw new IllegalArgumentException("A sessaoId é obrigatória.");
-        }
-        this.tipo = tipo;
-        this.cargoId = cargoId;
-        this.sessaoId = sessaoId;
+        this.tipo = ValidadorDominio.exigirNaoNulo(tipo, "O tipo de voto é obrigatório.");
+        this.cargoId = ValidadorDominio.exigirTexto(cargoId, "O cargoId é obrigatório.");
+        this.sessaoId = ValidadorDominio.exigirTexto(sessaoId, "A sessaoId é obrigatória.");
         this.momento = (momento == null) ? Instant.now() : momento;
         this.numeroCandidato = numeroCandidato;
         this.numeroPartido = numeroPartido;
     }
 
     public static Voto valido(String cargoId, String sessaoId, String numeroCandidato) {
-        if (numeroCandidato == null || numeroCandidato.isBlank()) {
-            throw new IllegalArgumentException("Voto válido exige o número do candidato.");
-        }
+        ValidadorDominio.exigirTexto(numeroCandidato, "Voto válido exige o número do candidato.");
         return new Voto(TipoVoto.VALIDO, cargoId, sessaoId, Instant.now(), numeroCandidato, null);
     }
 
     public static Voto legenda(String cargoId, String sessaoId, String numeroPartido) {
-        if (numeroPartido == null || numeroPartido.isBlank()) {
-            throw new IllegalArgumentException("Voto de legenda exige o número do partido.");
-        }
+        ValidadorDominio.exigirTexto(numeroPartido, "Voto de legenda exige o número do partido.");
         return new Voto(TipoVoto.LEGENDA, cargoId, sessaoId, Instant.now(), null, numeroPartido);
     }
 
