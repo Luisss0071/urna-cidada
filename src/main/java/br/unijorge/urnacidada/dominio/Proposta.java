@@ -8,14 +8,8 @@ public class Proposta {
     private final String texto;
 
     public Proposta(String titulo, String texto) {
-        if (titulo == null || titulo.isBlank()) {
-            throw new IllegalArgumentException("O título da proposta não pode ser vazio.");
-        }
-        if (texto == null || texto.isBlank()) {
-            throw new IllegalArgumentException("O texto da proposta não pode ser vazio.");
-        }
-        this.titulo = titulo.trim();
-        this.texto = texto.trim();
+        this.titulo = ValidadorDominio.exigirTexto(titulo, "O título da proposta não pode ser vazio.");
+        this.texto = ValidadorDominio.exigirTexto(texto, "O texto da proposta não pode ser vazio.");
     }
 
     public String getTitulo() {

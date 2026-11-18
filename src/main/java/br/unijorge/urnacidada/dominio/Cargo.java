@@ -8,16 +8,10 @@ public abstract class Cargo {
     private final String nome;
 
     protected Cargo(String id, String nome) {
-        if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("O ID do cargo não pode ser vazio.");
-        }
-        if (nome == null || nome.isBlank()) {
-            throw new IllegalArgumentException("O nome do cargo não pode ser vazio.");
-        }
-        this.id = id;
-        this.nome = nome;
+        this.id = ValidadorDominio.exigirTexto(id, "O ID do cargo não pode ser vazio.");
+        this.nome = ValidadorDominio.exigirTexto(nome, "O nome do cargo não pode ser vazio.");
     }
-
+        
     public String getId() {
         return id;
     }
