@@ -17,3 +17,4 @@ out/
 credenciais/
 *firebase-adminsdk*.json
 serviceAccountKey.json
+firebase-credentials.json
