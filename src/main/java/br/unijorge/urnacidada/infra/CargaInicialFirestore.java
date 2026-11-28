@@ -122,8 +122,8 @@ public final class CargaInicialFirestore {
                         )
                 ),
                 new Candidato(
-                        "3378", "Mateus Couto", "DEPUTADO_FEDERAL", bp,
-                        "/imagens/candidatos/3378.png",
+                        "3333", "Mateus Couto", "DEPUTADO_FEDERAL", bp,
+                        "/imagens/candidatos/3333.png",
                         List.of(
                                 new Proposta(
                                         "Fim do IPVA e IPTU",
